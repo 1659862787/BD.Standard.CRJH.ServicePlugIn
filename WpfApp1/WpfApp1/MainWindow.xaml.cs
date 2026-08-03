@@ -10,6 +10,9 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
 
 namespace WpfApp1
 {
@@ -18,6 +21,10 @@ namespace WpfApp1
     /// </summary>
     public partial class MainWindow : Window
     {
+
+        public ObservableCollection<OptionItem> Items { get; } = new ObservableCollection<OptionItem>();
+
+        
 
         private string DownLoadexePath = ConfigurationManager.AppSettings["DownLoadexePath"];
         private string UpLoadexePath = ConfigurationManager.AppSettings["UpLoadexePath"];
@@ -29,6 +36,7 @@ namespace WpfApp1
         public MainWindow()
         {
             InitializeComponent();
+            this.DataContext = this; // 设置数据上下文
 
             orderbeginDate.SelectedDate = DateTime.Now;
             orderendDate.SelectedDate = DateTime.Now;
@@ -42,6 +50,98 @@ namespace WpfApp1
             Check.IsChecked = false;
 
         }
+
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        private void LoadOptions_Click(object sender, RoutedEventArgs e)
+        {
+            // 模拟从后台加载数据
+            Items.Clear();
+            DBConnection Con = new DBConnection();
+            string query = $"select meiTuan,isenable from  [dbo].[CRJH_OrgMapping] ";
+            DataSet dataSet = Con.getDataSet(query);
+            for (int i = 0; i < dataSet.Tables[0].Rows.Count; i++)
+            {
+                string meiTuan = dataSet.Tables[0].Rows[i]["meiTuan"].ToString();
+                string isenable = dataSet.Tables[0].Rows[i]["isenable"].ToString();
+                if (isenable.Equals("true", StringComparison.OrdinalIgnoreCase))
+                {
+                    Items.Add(new OptionItem { Name = meiTuan, IsSelected = true });
+                }
+                else
+                {
+                    Items.Add(new OptionItem { Name = meiTuan, IsSelected = false });
+                }
+            }
+            OnPropertyChanged(nameof(Items));
+        }
+
+
+        private void GetSelected_Click(object sender, RoutedEventArgs e)
+        {
+            var selected = Items.Where(i => i.IsSelected).Select(i => i.Name).ToList();
+            if (selected.Count == 0)
+            {
+                MessageBox.Show("没有选中项");
+            }
+            else
+            {
+                DBConnection Con = new DBConnection();
+                foreach (var item in Items) {
+                    Con.getDataSet($"update [CRJH_OrgMapping] set isenable='{item.IsSelected.ToString()}' where meiTuan='{item.Name}'");
+                }
+                MessageBox.Show("更新成功！");
+            }
+        }
+
+
+        private void SelecAll_Click(object sender, RoutedEventArgs e)
+        {
+            foreach (var item in Items)
+            {
+                item.IsSelected = true;
+            }
+        }
+
+        private void UNSelecAll_Click(object sender, RoutedEventArgs e)
+        {
+            foreach (var item in Items)
+            {
+                item.IsSelected = false;
+            }
+        }
+
+
+        public class OptionItem : INotifyPropertyChanged
+        {
+            private bool _isSelected;
+            public string Name { get; set; }
+
+            public bool IsSelected
+            {
+                get => _isSelected;
+                set
+                {
+                    if (_isSelected == value) return;
+                    _isSelected = value;
+                    OnPropertyChanged(nameof(IsSelected));
+                }
+            }
+
+            public event PropertyChangedEventHandler PropertyChanged;
+
+            protected virtual void OnPropertyChanged(string propertyName)
+            {
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
 
         ///// <summary>
         ///// 基础资料获取

@@ -5,11 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
-       Title="美团数据生成" Height="450" Width="850">
+       Title="美团数据生成" Height="592" Width="850">
     <Grid >
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="0"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
@@ -34,25 +34,8 @@
 
         </DockPanel>
 
-        <!--<StackPanel   Grid.Row="1" Grid.Column="0" Background="#CCFF8153" >
-            <Label x:Name="base" HorizontalContentAlignment="Center" FontWeight="Black" Content="基础资料获取&#x0a;" Margin="5" FontSize="18" Height="34" ></Label>
 
-            
-            <Button x:Name="baseDownLoadButton"  Content="获取数据" Height="26"  Margin="85,5,20,5" Click="BaseDownLoad_Click"/>
-            <Button x:Name="baseUpLoadButton"  Content="生成数据" Height="26"  Margin="85,5,20,5"  Click="BaseUpLoad_Click" />
-
-            <Grid Margin="5" Height="40">
-                <Label x:Name="result0"   FontWeight="Black" Content="执行结果:"/>
-                <TextBox x:Name="BaseResult" Margin="80,5,15,5"  FontSize="12" IsReadOnly="False" TextWrapping="Wrap"  VerticalScrollBarVisibility="Auto"/>
-            </Grid>
-
-        </StackPanel>-->
-
-        <StackPanel   Grid.Row="1" Grid.Column="1" Background="Gray" >
-        </StackPanel>
-
-
-        <StackPanel   Grid.Row="2" Grid.Column="0"  >
+        <StackPanel   Grid.Row="1" Grid.Column="0"  >
             <Label x:Name="order" HorizontalContentAlignment="Center" FontWeight="Black" Content="采购订单获取&#x0a;" Margin="5" FontSize="18" Height="34" ></Label>
 
             <Grid Margin="5">
@@ -69,12 +52,12 @@
 
             <Grid Margin="5" Height="140">
                 <Label x:Name="result"   FontWeight="Black" Content="执行结果:"/>
-                <TextBox x:Name="OrderResult" Margin="80,5,15,5"  FontSize="12" IsReadOnly="False" TextWrapping="Wrap"  VerticalScrollBarVisibility="Auto"/>
+                <TextBox x:Name="OrderResult" Margin="80,5,15,5"  FontSize="12" IsReadOnly="False" TextWrapping="Wrap"  VerticalScrollBarVisibility="Visible"/>
             </Grid>
 
         </StackPanel>
 
-        <StackPanel  Grid.Row="2" Grid.Column="1"  >
+        <StackPanel  Grid.Row="1" Grid.Column="1"  >
             <Label x:Name="stock"  HorizontalContentAlignment="Center" FontWeight="Black" Content="出入库获取&#x0a;" Margin="5" FontSize="18" Height="34"></Label>
             <Grid Margin="5">
                 <Label x:Name="beginText1"   FontWeight="Black" Content="开始日期:"></Label>
@@ -94,7 +77,42 @@
         </StackPanel>
 
 
+        <StackPanel   Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"  >
+            <Menu DockPanel.Dock="Top" Margin="80,5">
+                <MenuItem Header="保存选项" FontSize="14" x:Name="save"  FontWeight="Black" Click="GetSelected_Click"/>
+                <MenuItem Header="加载选项" FontSize="14" x:Name="load"  FontWeight="Black" Click="LoadOptions_Click" />
+                <MenuItem Header="全选" FontSize="14" x:Name="SelecAll"  FontWeight="Black" Click="SelecAll_Click"/>
+                <MenuItem Header="取消全选" FontSize="14" x:Name="UNSelecAll"  FontWeight="Black" Click="UNSelecAll_Click"/>
+            </Menu>
+            <TextBlock Margin="85,0" Text="仅获取选中组织的数据"/>
+            <Border Margin="80,0,15,5" BorderBrush="Gray" BorderThickness="1">
+                <ListBox ItemsSource="{Binding Items}" Height="160" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel ItemWidth="Auto" ItemHeight="Auto" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="5" Padding="5" BorderBrush="Gray" BorderThickness="1">
+                                <StackPanel Orientation="Horizontal" Width="Auto">
+                                    <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Margin="5,0"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+        </StackPanel>
+
+
+
+
 
 
     </Grid>
+
+   
 </Window>
