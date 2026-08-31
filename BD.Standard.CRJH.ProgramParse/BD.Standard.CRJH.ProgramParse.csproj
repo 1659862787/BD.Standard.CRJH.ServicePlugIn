@@ -47,8 +47,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Authorized\access_token.cs" />
-    <Compile Include="Authorized\UpdateToken.cs" />
     <Compile Include="Forms\Org.cs" />
     <Compile Include="Forms\Delivery.cs" />
     <Compile Include="Forms\PurchaseOrder.cs" />
