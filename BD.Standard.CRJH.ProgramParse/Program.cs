@@ -85,7 +85,7 @@ namespace BD.Standard.CRJH.ProgramParse
 
                 case "order":
 
-                    orgIdsSet1 = Con.getDataSet("select orgId,orgType,inStockType,outStockType from CRJH_org where orgType=4 or (orgType=5 and poiStatus=0)  and merchantNo in (select meituanNumber from CRJH_OrgMapping where isenable='true')");
+                    orgIdsSet1 = Con.getDataSet("select orgId,orgType,inStockType,outStockType from CRJH_org where (orgType=4 or (orgType=5 and poiStatus=0))  and merchantNo in (select meituanNumber from CRJH_OrgMapping where isenable='true')");
 
 
                     //采购订单表头
@@ -104,7 +104,7 @@ namespace BD.Standard.CRJH.ProgramParse
                 case "stock":
 
 
-                    orgIdsSet1 = Con.getDataSet("select orgId,orgType,inStockType,outStockType from CRJH_org where orgType=4 or (orgType=5 and poiStatus=0)  and merchantNo in (select meituanNumber from CRJH_OrgMapping where isenable='true')");
+                    orgIdsSet1 = Con.getDataSet("select orgId,orgType,inStockType,outStockType from CRJH_org where (orgType=4 or (orgType=5 and poiStatus=0))  and merchantNo in (select meituanNumber from CRJH_OrgMapping where isenable='true')");
 
                     #region 入库单表头
                     InStock inStock = new InStock();
